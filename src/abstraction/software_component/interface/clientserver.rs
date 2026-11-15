@@ -112,7 +112,6 @@ impl ClientServerInterface {
 
 /// An `ApplicationError` represents an error that can be returned by a client server operation
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._software_component"
@@ -185,7 +184,6 @@ iterator_wrapper!(ApplicationErrorIterator, ApplicationError);
 
 /// A `ClientServerOperation` defines an operation in a `ClientServerInterface`
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._software_component"

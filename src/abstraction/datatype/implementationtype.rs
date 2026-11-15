@@ -148,7 +148,6 @@ impl ImplementationDataType {
 
 /// An element of an implementation data type
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._datatype"

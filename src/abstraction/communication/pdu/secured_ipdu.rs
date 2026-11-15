@@ -174,7 +174,6 @@ impl SecuredIPdu {
 
 /// The properties of a `SecuredIPdu`
 #[pyclass(
-    skip_from_py_object,
     get_all,
     set_all,
     eq,

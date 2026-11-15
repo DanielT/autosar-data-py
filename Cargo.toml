@@ -15,4 +15,4 @@ crate-type = ["cdylib"]
 autosar-data = "0.23"
 autosar-data-specification = "0.23"
 autosar-data-abstraction = "0.11.2"
-pyo3 = "0.29"
+pyo3 = "0.30"

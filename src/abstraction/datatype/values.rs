@@ -408,7 +408,6 @@ impl PartialEq for RecordValueSpecification {
 
 /// textual value
 #[pyclass(
-    skip_from_py_object,
     eq,
     get_all,
     set_all,
@@ -465,7 +464,6 @@ impl From<&TextValueSpecification> for autosar_data_abstraction::datatype::TextV
 
 /// numerical value
 #[pyclass(
-    skip_from_py_object,
     eq,
     get_all,
     set_all,
@@ -526,7 +524,6 @@ impl From<&NumericalValueSpecification>
 
 /// reference to a `ConstantValue`
 #[pyclass(
-    skip_from_py_object,
     eq,
     get_all,
     set_all,
@@ -710,7 +707,6 @@ impl PartialEq for ApplicationValueSpecification {
 
 /// Default init pattern, which is used when an optional `ApplicationRecordElement` in not available
 #[pyclass(
-    skip_from_py_object,
     eq,
     get_all,
     set_all,
@@ -779,7 +775,6 @@ impl From<&NotAvailableValueSpecification>
 
 /// reference to a `DataPrototype`, to be used as a pointer in the software
 #[pyclass(
-    skip_from_py_object,
     eq,
     get_all,
     set_all,

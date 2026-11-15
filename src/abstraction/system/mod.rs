@@ -32,12 +32,7 @@ pub(crate) use mapping::*;
 ///
 /// It defines how ECUs communicate with each other over various networks.
 /// It also contains the mapping of software components to ECUs.
-#[pyclass(
-    skip_from_py_object,
-    frozen,
-    eq,
-    module = "autosar_data._autosar_data._abstraction"
-)]
+#[pyclass(frozen, eq, module = "autosar_data._autosar_data._abstraction")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct System(pub(crate) autosar_data_abstraction::System);
 

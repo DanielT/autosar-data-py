@@ -167,7 +167,6 @@ impl DataConstr {
 
 /// `DataConstrRule` represents a data constraint rule.
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._datatype"

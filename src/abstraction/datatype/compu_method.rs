@@ -197,7 +197,6 @@ impl From<autosar_data_abstraction::datatype::CompuMethodCategory> for CompuMeth
 
 /// A `CompuScale` describes the conversion between physical and internal values, as well as the limits of the scale
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._datatype"
@@ -1358,7 +1357,6 @@ fn pylist_to_tab_no_intp(
 
 /// Linear conversion parameters for CompuMethodScaleLinearContent and CompuMethodScaleLinearAndTextTable
 #[pyclass(
-    skip_from_py_object,
     eq,
     module = "autosar_data._autosar_data._abstraction._datatype",
     get_all,
@@ -1482,7 +1480,6 @@ impl PartialEq for RationalConversionParameters {
 
 /// A single entry of a text table conversion
 #[pyclass(
-    skip_from_py_object,
     eq,
     module = "autosar_data._autosar_data._abstraction._datatype",
     get_all,
@@ -1517,7 +1514,6 @@ impl TextTableEntry {
 
 /// A single entry of a bitfield text table conversion
 #[pyclass(
-    skip_from_py_object,
     eq,
     module = "autosar_data._autosar_data._abstraction._datatype",
     get_all,
@@ -1555,7 +1551,6 @@ impl BitfieldEntry {
 
 /// a single entry of a `CompuMethod` whose category is `TabNoInterpretation`
 #[pyclass(
-    skip_from_py_object,
     eq,
     module = "autosar_data._autosar_data._abstraction._datatype",
     get_all,

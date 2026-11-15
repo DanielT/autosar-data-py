@@ -17,12 +17,7 @@ use pyo3::prelude::*;
 /// A `SystemMapping` contains mappings in the `System`
 ///
 /// it contains mappings between SWCs and ECUs, as well as between ports and signals
-#[pyclass(
-    skip_from_py_object,
-    frozen,
-    eq,
-    module = "autosar_data._autosar_data._abstraction"
-)]
+#[pyclass(frozen, eq, module = "autosar_data._autosar_data._abstraction")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct SystemMapping(pub(crate) autosar_data_abstraction::SystemMapping);
 
@@ -133,12 +128,7 @@ impl SystemMapping {
 //##################################################################
 
 /// A `SwcToEcuMapping` contains a mapping between a `SwComponentPrototype` and an `EcuInstance`
-#[pyclass(
-    skip_from_py_object,
-    frozen,
-    eq,
-    module = "autosar_data._autosar_data._abstraction"
-)]
+#[pyclass(frozen, eq, module = "autosar_data._autosar_data._abstraction")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct SwcToEcuMapping(pub(crate) autosar_data_abstraction::SwcToEcuMapping);
 
@@ -196,12 +186,7 @@ impl SwcToEcuMapping {
 //##################################################################
 
 /// A `SenderReceiverToSignalMapping` contains a mapping between a sender/receiver port and a system signal
-#[pyclass(
-    skip_from_py_object,
-    frozen,
-    eq,
-    module = "autosar_data._autosar_data._abstraction"
-)]
+#[pyclass(frozen, eq, module = "autosar_data._autosar_data._abstraction")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct SenderReceiverToSignalMapping(
     pub(crate) autosar_data_abstraction::SenderReceiverToSignalMapping,

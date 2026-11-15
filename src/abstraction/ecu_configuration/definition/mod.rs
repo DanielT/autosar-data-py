@@ -16,7 +16,6 @@ pub(crate) use reference::*;
 
 /// The `EcucDefinitionCollection` is a container for all module definitions in the ECU configuration
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._ecu_configuration"
@@ -85,7 +84,6 @@ impl EcucDefinitionCollection {
 
 /// The `EcucModuleDef` is a container for the definition of a single base software module
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._ecu_configuration"
@@ -476,7 +474,6 @@ impl From<autosar_data_abstraction::ecu_configuration::EcucModuleDefCategory>
 
 /// A `EcucDestinationUriDefSet` contains a list of `EcucDestinationUriDef`s
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._ecu_configuration"
@@ -550,7 +547,6 @@ impl EcucDestinationUriDefSet {
 
 /// A `EcucDestinationUriDef` defines a target for an `EcucUriReferenceDef`
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._ecu_configuration"

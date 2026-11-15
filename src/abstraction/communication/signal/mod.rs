@@ -22,7 +22,6 @@ use pyo3::{IntoPyObjectExt, prelude::*};
 
 /// Signal of the Interaction Layer
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -236,7 +235,6 @@ iterator_wrapper!(DataTransformationIterator, DataTransformation);
 ///
 /// Use [`ArPackage::create_system_signal`] to create a new system signal
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -337,7 +335,6 @@ iterator_wrapper!(SystemSignalIterator, SystemSignal);
 
 /// An `ISignalGroup` groups signals that should always be kept together
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -479,7 +476,6 @@ impl ISignalGroup {
 ///
 /// Use [`ArPackage::create_system_signal_group`] to create a new system signal group
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -546,7 +542,6 @@ impl SystemSignalGroup {
 
 /// an `ISignalTriggering` triggers a signal in a PDU
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -646,7 +641,6 @@ iterator_wrapper!(ISignalPortIterator, ISignalPort);
 
 /// The `ISignalPort` allows an ECU to send or receive a Signal
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"

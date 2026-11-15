@@ -4,7 +4,6 @@ use autosar_data_abstraction::{self, AbstractionElement, IdentifiableAbstraction
 
 /// A network endpoint contains address information for a connection
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"

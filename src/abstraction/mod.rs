@@ -24,12 +24,7 @@ create_exception!(
 
 //##################################################################
 
-#[pyclass(
-    skip_from_py_object,
-    frozen,
-    eq,
-    module = "autosar_data._autosar_data._abstraction"
-)]
+#[pyclass(frozen, eq, module = "autosar_data._autosar_data._abstraction")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct AutosarModelAbstraction(
     pub(crate) autosar_data_abstraction::AutosarModelAbstraction,

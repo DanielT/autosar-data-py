@@ -389,7 +389,6 @@ impl From<ContainerIPduTrigger> for autosar_data_abstraction::communication::Con
 
 /// Properties for an IPdu that is transmitted in a container IPdu
 #[pyclass(
-    skip_from_py_object,
     get_all,
     set_all,
     eq,

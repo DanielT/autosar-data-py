@@ -8,7 +8,6 @@ use autosar_data_abstraction::{self, AbstractionElement, IdentifiableAbstraction
 ///
 /// Use [`ArPackage::create_data_transformation_set`] to create a new `DataTransformationSet`
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -114,7 +113,6 @@ impl DataTransformationSet {
 
 /// A `DataTransformation` is a chain of `TransformationTechnology`s that are used to transform data
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -912,7 +910,6 @@ impl From<autosar_data_abstraction::communication::DataIdMode> for DataIdMode {
 
 /// Properties for the End to End transformation of an ISignal(Group)
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -1041,7 +1038,6 @@ impl EndToEndTransformationISignalProps {
 
 /// Properties for the SOMEIP transformation of an ISignal(Group)
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"

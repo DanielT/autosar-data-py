@@ -113,11 +113,7 @@ impl FlexrayCluster {
 //##################################################################
 
 /// Information about the flexray physical channels present inside a cluster
-#[pyclass(
-    skip_from_py_object,
-    eq,
-    module = "autosar_data._autosar_data._abstraction._communication"
-)]
+#[pyclass(eq, module = "autosar_data._autosar_data._abstraction._communication")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct FlexrayPhysicalChannelsInfo(
     pub(crate) autosar_data_abstraction::communication::FlexrayPhysicalChannelsInfo,
@@ -144,11 +140,7 @@ impl FlexrayPhysicalChannelsInfo {
 
 //##################################################################
 
-#[pyclass(
-    skip_from_py_object,
-    eq,
-    module = "autosar_data._autosar_data._abstraction._communication"
-)]
+#[pyclass(eq, module = "autosar_data._autosar_data._abstraction._communication")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct FlexrayClusterSettings(
     pub(crate) autosar_data_abstraction::communication::FlexrayClusterSettings,

@@ -858,7 +858,6 @@ iterator_wrapper!(DynamicPartAlternativesIterator, DynamicPartAlternative);
 
 /// An alternative for the dynamic part of a `MultiplexedIPdu`
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -903,7 +902,6 @@ impl DynamicPartAlternative {
 
 /// user-defined PDU
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -979,7 +977,6 @@ impl UserDefinedPdu {
 
 /// a `PduTriggering` triggers a PDU in a frame or ethernet connection
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -1088,7 +1085,6 @@ iterator_wrapper!(SignalTriggeringsIterator, ISignalTriggering);
 
 /// The `IPduPort` allows an ECU to send or receive a PDU
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"

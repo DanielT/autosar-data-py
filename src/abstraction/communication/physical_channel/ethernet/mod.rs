@@ -344,7 +344,6 @@ impl EthernetPhysicalChannel {
 ///
 /// This struct contains ECU-independent settings that should be re-used for all ECUs that are configured for SD.
 #[pyclass(
-    skip_from_py_object,
     eq,
     set_all,
     get_all,
@@ -418,7 +417,6 @@ impl CommonServiceDiscoveryConfig {
 ///
 /// This is the new way to establish a connection. It was introduced in Autosar 4.5.0 (`AUTOSAR_00048`).
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -630,7 +628,6 @@ impl SocketConnectionIpduIdentifierSet {
 
 /// A `SoConIPduIdentifier` describes a PDU that is transported over a static socket connection.
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"

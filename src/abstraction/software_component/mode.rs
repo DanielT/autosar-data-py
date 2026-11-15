@@ -173,7 +173,6 @@ impl From<ModeDeclarationGroupCategory>
 
 /// A `ModeDeclaration` represents a mode declaration in a `ModeDeclarationGroup`
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._software_component"

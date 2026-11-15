@@ -12,7 +12,6 @@ use autosar_data_abstraction::{self, AbstractionElement, IdentifiableAbstraction
 
 /// a Flexray frame
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"
@@ -114,7 +113,6 @@ impl FlexrayFrame {
 /// map a PDU to the frame
 /// The frame triggering connects a frame to a physical channel
 #[pyclass(
-    skip_from_py_object,
     frozen,
     eq,
     module = "autosar_data._autosar_data._abstraction._communication"

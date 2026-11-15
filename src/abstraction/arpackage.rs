@@ -33,12 +33,7 @@ use pyo3::prelude::*;
 //##################################################################
 
 /// An `ArPackage` is an Autosar package, which can contain other packages or elements
-#[pyclass(
-    skip_from_py_object,
-    frozen,
-    eq,
-    module = "autosar_data._autosar_data._abstraction"
-)]
+#[pyclass(frozen, eq, module = "autosar_data._autosar_data._abstraction")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct ArPackage(pub(crate) autosar_data_abstraction::ArPackage);
 
@@ -580,12 +575,7 @@ impl ArPackage {
 //##################################################################
 
 /// A `ReferenceBase` is a base that can be used by relative references
-#[pyclass(
-    skip_from_py_object,
-    frozen,
-    eq,
-    module = "autosar_data._autosar_data._abstraction"
-)]
+#[pyclass(frozen, eq, module = "autosar_data._autosar_data._abstraction")]
 #[derive(Clone, PartialEq)]
 pub(crate) struct ReferenceBase(pub(crate) autosar_data_abstraction::ReferenceBase);
 
