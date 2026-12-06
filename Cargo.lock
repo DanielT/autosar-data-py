@@ -10,9 +10,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "autosar-data"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "402dc147baa804dd33dcc456a244f601e43ac683b9a4535ac41813836cd50fcf"
+checksum = "a1f6bd5be82bc35c38b603a9791bd4e9490202f07709c2eeb85cc0e7ba39ee1a"
 dependencies = [
  "autosar-data-specification",
  "indexmap",
@@ -36,9 +36,9 @@ dependencies = [
 
 [[package]]
 name = "autosar-data-specification"
-version = "0.24.0"
+version = "0.24.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "453fcd83400b3548af85d8a7d68c9046a5946339fdd2862b6542f9d2bf0feec2"
+checksum = "747fe57dcd7e013edfaaeac5fe0daf81ed6cf76386e48d3cf47eaee81e4ae0a4"
 dependencies = [
  "num-traits",
 ]
@@ -94,9 +94,9 @@ dependencies = [
 
 [[package]]
 name = "memchr"
-version = "2.8.3"
+version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
 name = "num-traits"
