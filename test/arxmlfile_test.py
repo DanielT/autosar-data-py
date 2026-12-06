@@ -1,5 +1,7 @@
 from autosar_data import *
 import pytest
+import io
+import os
 
 
 def test_arxlfile_basic() -> None:
@@ -132,6 +134,49 @@ def test_file_misc() -> None:
         file1 <= file2  # type: ignore [operator]
     with pytest.raises(TypeError):
         file1 >= file2  # type: ignore [operator]
+
+
+def test_arxmlfile_serialize_to(tmp_path: str) -> None:
+    model = AutosarModel()
+    arxmlfile = model.create_file("file")
+    el_ar_packages = model.root_element.create_sub_element("AR-PACKAGES")
+    el_ar_package = el_ar_packages.create_named_sub_element("AR-PACKAGE", "Pkg1")
+    el_ar_package.create_sub_element("DESC")
+
+    # serialize_to() writes the same text as serialize(), but straight into
+    # any object with a write(str) method
+    buffer = io.StringIO()
+    arxmlfile.serialize_to(buffer)
+    assert buffer.getvalue() == arxmlfile.serialize()
+
+    # also works with a plain file opened in text mode
+    filename = os.path.join(tmp_path, "out.arxml")
+    with open(filename, "w") as out:
+        arxmlfile.serialize_to(out)
+    with open(filename) as f:
+        assert f.read() == arxmlfile.serialize()
+
+    # the writer receives the text in chunks and in document order
+    chunks: list[str] = []
+
+    class ChunkWriter:
+        def write(self, text: str) -> int:
+            chunks.append(text)
+            return len(text)
+
+    arxmlfile.serialize_to(ChunkWriter())
+    assert "".join(chunks) == arxmlfile.serialize()
+    assert len(chunks) > 1
+    # the first chunk is the XML declaration
+    assert chunks[0].startswith("<?xml")
+
+    # an error raised by the writer is propagated
+    class FailingWriter:
+        def write(self, text: str) -> int:
+            raise ValueError("nope")
+
+    with pytest.raises(ValueError):
+        arxmlfile.serialize_to(FailingWriter())
 
 
 def test_arxmlfile_elements_dfs_iterator() -> None:

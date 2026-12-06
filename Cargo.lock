@@ -10,9 +10,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "autosar-data"
-version = "0.23.1"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c91151d3e39a59700f93f483d30feabb1b5f22b992448f7f94833c40b300289"
+checksum = "402dc147baa804dd33dcc456a244f601e43ac683b9a4535ac41813836cd50fcf"
 dependencies = [
  "autosar-data-specification",
  "indexmap",
@@ -26,9 +26,9 @@ dependencies = [
 
 [[package]]
 name = "autosar-data-abstraction"
-version = "0.11.2"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cae6ec5369744f2c0c8529c5d0db9d6ffaa3499058fc7d0d1c8feebb4b382709"
+checksum = "7b2e2066866ac8fa567bbe56c835bb2d824f37bbb7ab961404b089a6b09494d1"
 dependencies = [
  "autosar-data",
  "thiserror",
@@ -36,9 +36,9 @@ dependencies = [
 
 [[package]]
 name = "autosar-data-specification"
-version = "0.23.0"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b33ed160bc9add8f1198f5e23a469f0c759229aa9e8821c8cab0bf2941b7929b"
+checksum = "453fcd83400b3548af85d8a7d68c9046a5946339fdd2862b6542f9d2bf0feec2"
 dependencies = [
  "num-traits",
 ]
@@ -57,9 +57,9 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
 name = "hashbrown"
-version = "0.17.1"
+version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
 name = "heck"
@@ -237,9 +237,9 @@ dependencies = [
 
 [[package]]
 name = "rustc-hash"
-version = "2.1.3"
+version = "2.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
+checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
 
 [[package]]
 name = "scopeguard"
@@ -249,9 +249,9 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "smallvec"
-version = "1.16.5"
+version = "1.16.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "149309498a5f7334b12ddae0cad8aba81ce785fe91755068867e017cf98fee46"
+checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
 name = "syn"

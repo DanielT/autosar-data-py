@@ -240,6 +240,20 @@ impl Element {
         }
     }
 
+    /// Reorder the sub elements of this element to match the given order
+    ///
+    /// `desired` must be exactly the current sub elements, each exactly once,
+    /// in the desired order. Returns true when the sub elements were actually
+    /// reordered, and false when `desired` is not a permutation of the
+    /// current sub elements, when the order is already as desired, or when
+    /// the resulting order would be invalid for the element type. In all
+    /// cases where false is returned, nothing is changed.
+    fn reorder_sub_elements(&self, desired: Vec<Element>) -> bool {
+        let desired_elems: Vec<autosar_data_rs::Element> =
+            desired.iter().map(|el| el.0.clone()).collect();
+        self.0.reorder_sub_elements(&desired_elems)
+    }
+
     /// Remove the given sub-element from this element
     ///
     /// Removing the element invalidates it, and causes all of the removed elements children to be removed as well.
@@ -321,6 +335,15 @@ impl Element {
             .sub_elements()
             .find(|se| se.item_name() == item_name)
             .map(Element)
+    }
+
+    /// Find the first child whose item name (short name) equals the given
+    /// name, in document order, optionally skipping one element
+    #[pyo3(signature = (name, skip = None))]
+    #[pyo3(text_signature = "(self, name: str, skip: Optional[Element] = None)")]
+    fn find_named_sub_element(&self, name: &str, skip: Option<&Element>) -> Option<Element> {
+        let skip = skip.map(|el| &el.0);
+        self.0.find_named_sub_element(name, skip).map(Element)
     }
 
     #[pyo3(signature = (definition_ref, /))]
@@ -414,6 +437,23 @@ impl Element {
     #[getter]
     fn content_item_count(&self) -> usize {
         self.0.content_item_count()
+    }
+
+    /// Get a single raw content entry by index
+    ///
+    /// The index counts entries of the content list - both character data and
+    /// sub elements - so it is not a child ordinal. Returns None when the
+    /// index is out of range.
+    fn content_at(&self, position: usize) -> PyResult<Option<Py<PyAny>>> {
+        match self.0.content_at(position) {
+            Some(autosar_data_rs::ElementContent::Element(elem)) => {
+                Python::attach(|py| Ok(Some(Element(elem).into_py_any(py)?)))
+            }
+            Some(autosar_data_rs::ElementContent::CharacterData(cdata)) => {
+                character_data_to_object(&cdata).map(Some)
+            }
+            None => Ok(None),
+        }
     }
 
     #[getter]
@@ -513,6 +553,37 @@ impl Element {
     fn remove_from_file(&self, file: &ArxmlFile) -> PyResult<()> {
         self.0
             .remove_from_file(&file.0)
+            .map_err(|error| AutosarDataError::new_err(error.to_string()))
+    }
+
+    /// Remove this element from several files at once
+    ///
+    /// Semantically identical to calling `remove_from_file` for every file,
+    /// but visits the element subtree once instead of once per file. When the
+    /// element is no longer part of any file it is deleted.
+    fn remove_from_files(&self, files: Vec<ArxmlFile>) -> PyResult<()> {
+        let files: Vec<autosar_data_rs::ArxmlFile> =
+            files.iter().map(|file| file.0.clone()).collect();
+        self.0
+            .remove_from_files(&files)
+            .map_err(|error| AutosarDataError::new_err(error.to_string()))
+    }
+
+    /// The number of files in this element's (inherited) file membership
+    ///
+    /// Returns None when the model does not contain any files.
+    fn inherited_file_count(&self) -> PyResult<Option<usize>> {
+        self.0
+            .inherited_file_count()
+            .map_err(|error| AutosarDataError::new_err(error.to_string()))
+    }
+
+    /// Check whether this element is part of the given file
+    ///
+    /// Returns None when the model does not contain any files.
+    fn is_member_of_file(&self, file: &ArxmlFile) -> PyResult<Option<bool>> {
+        self.0
+            .is_member_of_file(&file.0)
             .map_err(|error| AutosarDataError::new_err(error.to_string()))
     }
 

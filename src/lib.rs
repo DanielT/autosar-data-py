@@ -34,8 +34,9 @@ create_exception!(
 /// Autosar data model. It contains all elements.
 struct AutosarModel(autosar_data_rs::AutosarModel);
 
-#[pyclass(frozen, module = "autosar_data._autosar_data")]
+#[pyclass(from_py_object, frozen, module = "autosar_data._autosar_data")]
 /// Represents a file that is part of an AutosarModel
+#[derive(Clone)]
 struct ArxmlFile(autosar_data_rs::ArxmlFile);
 
 #[pyclass(from_py_object, frozen, module = "autosar_data._autosar_data")]

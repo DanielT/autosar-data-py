@@ -162,9 +162,60 @@ impl ArxmlFile {
         }
     }
 
+    /// Serialize the content of the file to a writer
+    ///
+    /// Streaming counterpart of `serialize`: the text is produced in document
+    /// order straight into `writer`, so no intermediate copy of the whole file
+    /// is ever held in memory. `writer` must be an object with a `write(str)`
+    /// method, for example a file opened in text mode:
+    ///
+    ///     with open("out.arxml", "w") as out:
+    ///         file.serialize_to(out)
+    fn serialize_to(&self, writer: Py<PyAny>) -> PyResult<()> {
+        let mut serwriter = SerializeToWriter::new(writer);
+        match self.0.serialize_to(&mut serwriter) {
+            Ok(()) => Ok(()),
+            Err(error) => match serwriter.error() {
+                Some(pyerror) => Err(pyerror),
+                None => Err(AutosarDataError::new_err(error.to_string())),
+            },
+        }
+    }
+
     /// get the "xml_standalone" attribute from the header of the ARXML file
     #[getter]
     fn xml_standalone(&self) -> Option<bool> {
         self.0.xml_standalone()
+    }
+}
+
+/// A `std::fmt::Write` adapter that forwards the serialized text to the
+/// `write(str)` method of a Python object. A Python error raised by the
+/// writer is stored and re-raised by the caller of `ArxmlFile::serialize_to`.
+struct SerializeToWriter {
+    writer: Py<PyAny>,
+    error: Option<PyErr>,
+}
+
+impl SerializeToWriter {
+    fn new(writer: Py<PyAny>) -> Self {
+        Self {
+            writer,
+            error: None,
+        }
+    }
+
+    fn error(&mut self) -> Option<PyErr> {
+        self.error.take()
+    }
+}
+
+impl std::fmt::Write for SerializeToWriter {
+    fn write_str(&mut self, s: &str) -> std::fmt::Result {
+        Python::attach(|py| self.writer.bind(py).call_method1("write", (s,)).map(|_| ()))
+            .map_err(|pyerror| {
+                self.error = Some(pyerror);
+                std::fmt::Error
+            })
     }
 }

@@ -21,6 +21,7 @@ import autosar_data.abstraction
 
 # from ._autosar_data import *
 from typing import (
+    Any,
     Optional,
     final,
     Dict,
@@ -188,6 +189,9 @@ class ArxmlFile:
     def serialize(self) -> str:
         """serialize the the file to a string. This string can be loaded as valid arxml if is written to disk."""
         ...
+    def serialize_to(self, writer: Any) -> None:
+        """serialize the content of the file to a writer. This is the streaming counterpart of serialize(): the text is written in document order straight into `writer`, so no intermediate copy of the whole file is ever held in memory. `writer` must be an object with a write(str) method, e.g. a file opened in text mode."""
+        ...
     xml_standalone: bool
     """contains the xml standalone attribute (if any) in the xml file header"""
 
@@ -267,6 +271,14 @@ class AutosarModel:
         """get all reference elements which refer to the given Autosar path"""
         ...
 
+    def references_under_path_prefix(self, prefix: str) -> List[Element]:
+        """get all reference elements which resolve to the given Autosar path, or to a path nested below it. The prefix is matched on path component boundaries, so the prefix "/package1" does not select the path "/package10/Elem"."""
+        ...
+
+    def identifiables_with_shortname(self, name: str) -> List[Element]:
+        """get all identifiable elements whose short name (the last path segment) is the given name"""
+        ...
+
     def check_references(self) -> List[Element]:
         """check all references in the model and return a list of elements containing invalid references"""
         ...
@@ -311,6 +323,7 @@ class AutosarVersion:
     AUTOSAR_00052: AutosarVersion
     AUTOSAR_00053: AutosarVersion
     AUTOSAR_00054: AutosarVersion
+    AUTOSAR_00055: AutosarVersion
     LATEST: AutosarVersion
 
 @final
@@ -394,6 +407,10 @@ class Element:
         """move an element from somewhere else in this model or from another model to become a child element (optionally at a specific position)"""
         ...
 
+    def reorder_sub_elements(self, desired: List[Element]) -> bool:
+        """reorder the sub elements of this element to match the given order. `desired` must be exactly the current sub elements, each exactly once, in the desired order. Returns true when the sub elements were actually reordered, and false when `desired` is not a permutation of the current sub elements, when the order is already as desired, or when the resulting order would be invalid for the element type. In all cases where false is returned, nothing is changed."""
+        ...
+
     def remove_sub_element(self, element: Element) -> None:
         """remove a sub element and all of its content"""
         ...
@@ -416,6 +433,12 @@ class Element:
 
     def get_named_sub_element(self, item_name: str) -> Element:
         """get the sub element with the given item name, if any"""
+        ...
+
+    def find_named_sub_element(
+        self, name: str, skip: Optional[Element] = None
+    ) -> Optional[Element]:
+        """find the first child whose item name (short name) equals the given name, in document order, optionally skipping one element"""
         ...
 
     def get_bsw_sub_element(self, definition_ref: str) -> Element:
@@ -455,6 +478,9 @@ class Element:
         ...
     content_item_count: int
     """number of content items (character data and/or sub elements)"""
+    def content_at(self, position: int) -> Optional[ElementContent]:
+        """get a single raw content entry by index. The index counts entries of the content list - both character data and sub elements - so it is not a child ordinal. Returns None when the index is out of range."""
+        ...
     content: Iterator[Union[Element, CharacterData]]
     """iterator over all content of this element"""
     attributes: Iterator[Attribute]
@@ -486,6 +512,18 @@ class Element:
 
     def remove_from_file(self, file: ArxmlFile) -> None:
         """remove this element from a file. Does not affect parent elements. When an element is no longer part of any file it is deleted."""
+        ...
+
+    def remove_from_files(self, files: List[ArxmlFile]) -> None:
+        """remove this element from several files at once. Semantically identical to calling remove_from_file for every file, but the element subtree is visited once instead of once per file. When the element is no longer part of any file it is deleted."""
+        ...
+
+    def inherited_file_count(self) -> Optional[int]:
+        """the number of files in this element's (inherited) file membership, without materialising the set. Returns None when the model does not contain any files."""
+        ...
+
+    def is_member_of_file(self, file: ArxmlFile) -> Optional[bool]:
+        """check whether this element is part of the given file, without materialising the set. Returns None when the model does not contain any files."""
         ...
     xml_path: str
     """a path listing all xml elements from the root of the model to the element. This is intended for display. e.g. in error messages"""

@@ -116,6 +116,11 @@ def test_version() -> None:
     arxmlfile = model.create_file("AUTOSAR_00054.arxml", ver)
     assert arxmlfile.version == ver
 
+    ver = AutosarVersion("AUTOSAR_00055.xsd")
+    assert ver == AutosarVersion.AUTOSAR_00055
+    arxmlfile = model.create_file("AUTOSAR_00055.arxml", ver)
+    assert arxmlfile.version == ver
+
     with pytest.raises(AutosarDataError):
         ver = AutosarVersion("bad.xsd")
 

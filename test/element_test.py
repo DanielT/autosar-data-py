@@ -638,6 +638,123 @@ def test_file_membership() -> None:
         el_elements.remove_from_file(file2)
 
 
+def test_element_file_membership_2() -> None:
+    model = AutosarModel()
+    file1 = model.create_file("file1", AutosarVersion.AUTOSAR_00050)
+    file2 = model.create_file("file2", AutosarVersion.AUTOSAR_00050)
+    el_pkg1 = (
+        model.root_element.create_sub_element("AR-PACKAGES")
+        .create_named_sub_element("AR-PACKAGE", "Pkg1")
+    )
+    el_elements = el_pkg1.create_sub_element("ELEMENTS")
+
+    # initially all elements are part of every file
+    assert el_pkg1.inherited_file_count() == 2
+    assert el_pkg1.is_member_of_file(file1) is True
+    assert el_pkg1.is_member_of_file(file2) is True
+    assert el_elements.is_member_of_file(file1) is True
+    assert el_elements.is_member_of_file(file2) is True
+
+    # remove pkg1 from file1, it stays part of file2
+    el_pkg1.remove_from_files([file1])
+    assert el_pkg1.inherited_file_count() == 1
+    assert el_pkg1.is_member_of_file(file1) is False
+    assert el_pkg1.is_member_of_file(file2) is True
+
+    # remove it from the last remaining file as well: the element is deleted
+    el_pkg1.remove_from_files([file2])
+    # a deleted element is no longer part of the model
+    assert model.get_element_by_path("/Pkg1") is None
+    with pytest.raises(AutosarDataError):
+        el_pkg1.add_to_file(file1)
+    # the sub elements were removed as well
+    with pytest.raises(AutosarDataError):
+        el_elements.add_to_file(file1)
+
+    # a model without files has no file membership at all
+    model2 = AutosarModel()
+    el_root = model2.root_element
+    assert el_root.inherited_file_count() is None
+    assert el_root.is_member_of_file(file1) is None
+
+
+def test_element_reorder_sub_elements() -> None:
+    model = AutosarModel()
+    model.create_file("file")
+    el_ar_packages = model.root_element.create_sub_element("AR-PACKAGES")
+    el_pkg2 = el_ar_packages.create_named_sub_element("AR-PACKAGE", "Pkg2")
+    el_pkg1 = el_ar_packages.create_named_sub_element("AR-PACKAGE", "Pkg1")
+    current = [el_pkg2, el_pkg1]
+
+    # reordering to the same order changes nothing and returns false
+    assert not el_ar_packages.reorder_sub_elements(list(current))
+
+    # reordering to the reversed order succeeds
+    desired = list(reversed(current))
+    assert el_ar_packages.reorder_sub_elements(desired)
+    assert [el for el in el_ar_packages.sub_elements] == desired
+
+    # `desired` must be exactly the current sub elements, each exactly once
+    assert not el_ar_packages.reorder_sub_elements([el_pkg1])
+    assert not el_ar_packages.reorder_sub_elements([el_pkg1, el_pkg1])
+    el_short_name = el_pkg1.get_sub_element("SHORT-NAME")
+    assert not el_ar_packages.reorder_sub_elements([el_pkg1, el_short_name])
+
+
+def test_element_find_named_sub_element() -> None:
+    model = AutosarModel()
+    model.create_file("file")
+    el_elements = (
+        model.root_element.create_sub_element("AR-PACKAGES")
+        .create_named_sub_element("AR-PACKAGE", "Pkg")
+        .create_sub_element("ELEMENTS")
+    )
+    el_system1 = el_elements.create_named_sub_element("SYSTEM", "Sys1")
+    el_system2 = el_elements.create_named_sub_element("SYSTEM", "Sys2")
+
+    # the first child with the given item name (short name), in document order
+    assert el_elements.find_named_sub_element("Sys1") == el_system1
+    assert el_elements.find_named_sub_element("Sys2") == el_system2
+    # a name that no child has yields None
+    assert el_elements.find_named_sub_element("Sys3") is None
+    # children that are not identifiable have no item name
+    assert model.root_element.find_named_sub_element("AR-PACKAGES") is None
+    # the item name of an identifiable child matches its short name
+    el_ar_packages = model.root_element.get_sub_element("AR-PACKAGES")
+    assert el_ar_packages.find_named_sub_element("Pkg") == model.get_element_by_path(
+        "/Pkg"
+    )
+
+    # skip: the given element is ignored
+    assert el_elements.find_named_sub_element("Sys1", skip=el_system1) is None
+    # skipping an element that doesn't match changes nothing
+    assert el_elements.find_named_sub_element("Sys1", skip=el_system2) == el_system1
+
+
+def test_element_content_at() -> None:
+    model = AutosarModel()
+    model.create_file("file")
+    el_l2 = (
+        model.root_element.create_sub_element("AR-PACKAGES")
+        .create_named_sub_element("AR-PACKAGE", "Pkg1")
+        .create_sub_element("DESC")
+        .create_sub_element("L-2")
+    )
+    el_l2.insert_character_content_item("text", 0)
+    el_br = el_l2.create_sub_element("BR")
+
+    # content_at returns the same entries as the content iterator
+    assert el_l2.content_item_count == 2
+    content = [c for c in el_l2.content]
+    assert el_l2.content_at(0) == content[0]
+    assert el_l2.content_at(1) == content[1]
+    assert isinstance(el_l2.content_at(0), str)
+    assert isinstance(el_l2.content_at(1), Element)
+    # out of range yields None
+    assert el_l2.content_at(2) is None
+    assert el_l2.content_at(100) is None
+
+
 def test_element_version() -> None:
     model = AutosarModel()
     file1 = model.create_file("file1", AutosarVersion.AUTOSAR_00050)

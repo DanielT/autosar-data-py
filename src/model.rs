@@ -155,6 +155,29 @@ impl AutosarModel {
             .collect()
     }
 
+    /// get all reference elements which resolve to the given Autosar path,
+    /// or to a path nested below it
+    ///
+    /// The prefix is matched on path component boundaries, so the prefix
+    /// "/package1" does not select the path "/package10/Elem".
+    fn references_under_path_prefix(&self, prefix: &str) -> Vec<Element> {
+        self.0
+            .references_under_path_prefix(prefix)
+            .into_iter()
+            .map(Element)
+            .collect()
+    }
+
+    /// get all identifiable elements whose short name (the last path segment)
+    /// is the given name
+    fn identifiables_with_shortname(&self, name: &str) -> Vec<Element> {
+        self.0
+            .identifiables_with_shortname(name)
+            .into_iter()
+            .map(Element)
+            .collect()
+    }
+
     /// check all references in the model and return a list of elements containing invalid references
     fn check_references(&self) -> Vec<Element> {
         self.0

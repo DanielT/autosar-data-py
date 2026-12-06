@@ -158,6 +158,63 @@ def test_model_identifiables() -> None:
     assert el_can_cluster_referrers[0] == el_fibex_element_ref
 
 
+def test_model_references_under_path_prefix() -> None:
+    model = AutosarModel()
+    model.create_file("file")
+    el_elements = (
+        model.root_element.create_sub_element("AR-PACKAGES")
+        .create_named_sub_element("AR-PACKAGE", "Pkg")
+        .create_sub_element("ELEMENTS")
+    )
+    el_fibex_element_ref = (
+        el_elements.create_named_sub_element("SYSTEM", "System")
+        .create_sub_element("FIBEX-ELEMENTS")
+        .create_sub_element("FIBEX-ELEMENT-REF-CONDITIONAL")
+        .create_sub_element("FIBEX-ELEMENT-REF")
+    )
+    el_can_cluster = (
+        model.root_element.get_sub_element("AR-PACKAGES")
+        .create_named_sub_element("AR-PACKAGE", "Pkg2")
+        .create_sub_element("ELEMENTS")
+        .create_named_sub_element("CAN-CLUSTER", "CanCluster")
+    )
+    el_fibex_element_ref.reference_target = el_can_cluster
+
+    # references to the exact target path
+    assert model.references_under_path_prefix("/Pkg2/CanCluster") == [
+        el_fibex_element_ref
+    ]
+    # references to a path nested below the prefix
+    assert model.references_under_path_prefix("/Pkg2") == [el_fibex_element_ref]
+    # the prefix is matched on path component boundaries: "/Pkg" does not
+    # select "/Pkg2/CanCluster"
+    assert model.references_under_path_prefix("/Pkg") == []
+    # a prefix that no reference points to yields an empty list
+    assert model.references_under_path_prefix("/Pkg2/CanCluster/More") == []
+    assert model.references_under_path_prefix("/Nothing") == []
+
+
+def test_model_identifiables_with_shortname() -> None:
+    model = AutosarModel()
+    model.create_file("file")
+    ar_packages = model.root_element.create_sub_element("AR-PACKAGES")
+    el_pkg1 = ar_packages.create_named_sub_element("AR-PACKAGE", "Pkg1")
+    el_pkg2 = ar_packages.create_named_sub_element("AR-PACKAGE", "Pkg2")
+    el_system1 = el_pkg1.create_sub_element("ELEMENTS").create_named_sub_element(
+        "SYSTEM", "System"
+    )
+    el_system2 = el_pkg2.create_sub_element("ELEMENTS").create_named_sub_element(
+        "SYSTEM", "System"
+    )
+
+    # all identifiables whose short name (last path segment) matches
+    matches = model.identifiables_with_shortname("System")
+    assert set(matches) == {el_system1, el_system2}
+    assert model.identifiables_with_shortname("Pkg1") == [el_pkg1]
+    # a short name that no identifiable element has yields an empty list
+    assert model.identifiables_with_shortname("Nothing") == []
+
+
 def test_model_duplicate() -> None:
     model = AutosarModel()
     file1 = model.create_file("file1")
