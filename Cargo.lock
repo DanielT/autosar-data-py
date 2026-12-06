@@ -152,7 +152,7 @@ dependencies = [
 
 [[package]]
 name = "py-autosar-data"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "autosar-data",
  "autosar-data-abstraction",
